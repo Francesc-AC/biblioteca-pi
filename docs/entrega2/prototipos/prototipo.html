@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo</title>
+<style>
+:root{--bg:#f3f0e8;--card:#fff;--ink:#26332b;--mute:#5b675e;--forest:#1f4d3a;--g2:#2f6b4f;--g3:#e3ebd9;--terra:#a8532e;--line:#d8d2c2;--gold:#c9b36e}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.45 "DejaVu Sans",system-ui,sans-serif}
+h1,h2,.logo{font-family:"DejaVu Serif",Georgia,serif}
+header{background:var(--forest);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 24px;border-bottom:4px solid var(--gold)}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}.logo i{width:24px;height:24px;background:#e6d28f;display:inline-block}
+nav{display:flex;gap:4px;margin-left:12px;flex:1}nav a{color:#d3e4d8;padding:6px 10px;font-size:14px}nav a.on{color:#fff;background:#ffffff22;box-shadow:inset 0 -3px 0 #e6d28f}
+.user{font-size:13px;color:#d3e4d8}.burger{display:none;width:44px;height:44px;border:1px solid #ffffff55;color:#fff;font-size:20px;align-items:center;justify-content:center;margin-left:auto}
+main{padding:24px;max-width:1200px;margin:0 auto}
+h1{font-size:24px;color:var(--forest);border-bottom:2px solid var(--forest);padding-bottom:6px;margin-bottom:14px}
+h2{font-size:17px;color:var(--forest);margin:18px 0 8px}
+.mute{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;background:var(--g2);color:#fff;font-weight:600;font-size:14px;border:0}
+.btn.o{background:#fff;color:var(--forest);border:1px solid var(--forest)}.btn.t{background:var(--terra)}.btn.s{min-height:32px;padding:0 10px;font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.in{width:100%;min-height:42px;border:1px solid #8a948c;background:#fff;padding:8px 10px;font-size:14px;color:var(--mute)}
+.in.focus{outline:3px solid #c9b36e;outline-offset:1px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13.5px}th{background:#e7eadf;color:var(--forest)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;background:var(--g3);color:#1f5a3c}.tag.w{background:#f6ddd0;color:#8a3f1f}.tag.y{background:#f6e8c6;color:#6b4e0c}
+.book{display:flex;gap:12px}.cov{width:56px;height:80px;flex:none;border:1px solid #0002}
+.alert{border:1px solid #e3c4b1;border-left:5px solid var(--terra);background:#faf0e8;padding:10px 12px;font-size:14px}
+.ok{border:1px solid #c5d8c6;border-left:5px solid var(--g2);background:#eef5ec;padding:10px 12px;font-size:14px}
+.kpi b{display:block;font-size:26px;font-family:"DejaVu Serif",serif;color:var(--forest)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px}.bars div{flex:1;background:var(--g2)}.bars div:nth-child(even){background:#8fa87d}
+.row{display:flex;gap:10px;align-items:center}.sp{flex:1}
+.step{display:flex;gap:10px;align-items:center;font-size:13px}.step b{width:26px;height:26px;background:var(--forest);color:#fff;display:grid;place-items:center;flex:none}
+.live{font-size:12px;color:var(--mute);margin-top:6px}
+.drop{border:2px dashed #8a948c;padding:26px;text-align:center;background:#fff}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--forest);margin-bottom:12px}.tabs span{padding:8px 14px;font-size:14px}.tabs .on{background:var(--forest);color:#fff}
+.pill{font-size:11px;padding:2px 6px;border:1px solid var(--line);background:#fff;margin-left:6px;color:var(--mute)}
+/* móvil */
+body.m header{padding:10px 14px}body.m nav,body.m .user{display:none}body.m .burger{display:flex}
+body.m main{padding:14px}body.m .g2,body.m .g3{grid-template-columns:1fr}body.m .g4{grid-template-columns:1fr 1fr}
+body.m .hide-m{display:none}body.m h1{font-size:21px}body.m .tbl-m tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}body.m .tbl-m td{display:block;border:0;padding:2px 10px}body.m .tbl-m th{display:none}
+body.d .only-m{display:none}
+</style></head><body>
+<script>
+const q=new URLSearchParams(location.search),S=q.get('s')||'login',M=q.get('m')==='m';
+document.body.className=M?'m':'d';
+const COL=['#1f4d3a','#b85c34','#6f8f6a','#3f5f7f','#6b7440','#7b4a3a'];
+const cov=i=>`<div class="cov" style="background:linear-gradient(${COL[i%6]} 62%,#f5efe6 62%)"></div>`;
+const NAV={socio:['Catálogo','Mi cuenta'],bibl:['Mostrador','Catálogo','Socios','Retrasos'],admin:['Mostrador','Catálogo','Socios','Retrasos','Estadísticas','Importar','Configuración']};
+function head(rol,on,who){return `<header><div class="logo"><i></i>Biblioteca Municipal</div><nav>${(NAV[rol]||[]).map(n=>`<a class="${n==on?'on':''}">${n}</a>`).join('')}</nav><span class="user">${who||''}</span><div class="burger">☰</div></header>`}
+const P={};
+P.login=()=>head('','')+`<main><div style="max-width:420px;margin:${M?'20px':'60px'} auto" class="card">
+<h1>Iniciar sesión</h1><p class="mute">Socios y personal de la biblioteca.</p>
+<label for="e">Correo electrónico</label><div class="in focus" id="e">lucia.gomez@correo.es</div>
+<label>Contraseña</label><div class="in">••••••••</div>
+<div class="alert" style="margin-top:12px" role="alert">El correo o la contraseña no son correctos.</div>
+<div class="row" style="margin-top:14px"><span class="btn">Entrar</span><span class="sp"></span><a class="mute">¿Has olvidado la contraseña?</a></div></div>
+<p class="mute" style="text-align:center">Puedes consultar el catálogo sin iniciar sesión.</p></main>`;
+const BOOKS=[['La sombra del viento','Carlos Ruiz Zafón','Novela','0 de 3 disponibles · 4 en cola','w'],['Cien años de soledad','Gabriel García Márquez','Novela','1 de 2 disponibles','ok'],['Los pilares de la Tierra','Ken Follett','Novela histórica','2 de 2 disponibles','ok'],['Cosmos','Carl Sagan','Divulgación','0 de 1 disponibles · 1 en cola','w'],['Momo','Michael Ende','Infantil y juvenil','1 de 1 disponibles','ok']];
+P.catalogo=()=>head('socio','Catálogo','Lucía Gómez · socia 000123')+`<main><h1>Catálogo</h1>
+<div class="${M?'':'row'}" style="gap:10px"><div style="flex:2"><label>Buscar por título, autor o materia</label><div class="in focus">ruiz zaf</div></div>
+<div style="flex:1"><label>Materia</label><div class="in">Todas ▾</div></div><div style="flex:1"><label>Disponibilidad</label><div class="in">Cualquiera ▾</div></div></div>
+<p class="live" aria-live="polite">5 resultados · se actualiza al escribir</p>
+<div class="grid ${M?'':'g2'}" style="margin-top:10px">${BOOKS.map((b,i)=>`<div class="card book">${cov(i)}<div class="sp"><b>${b[0]}</b><div class="mute">${b[1]} · ${b[2]}</div><span class="tag ${b[4]=='w'?'w':''}">${b[4]=='w'?'✕ ':'✓ '}${b[3]}</span></div></div>`).join('')}</div></main>`;
+P.ficha=()=>head('socio','Catálogo','Lucía Gómez · socia 000123')+`<main><p class="mute">← Volver a los resultados</p>
+<div class="grid ${M?'':'g2'}" style="grid-template-columns:${M?'1fr':'160px 1fr'};margin-top:8px"><div class="cov" style="width:${M?120:160}px;height:${M?170:230}px;background:linear-gradient(#1f4d3a 62%,#f5efe6 62%)"></div>
+<div><h1>La sombra del viento</h1><p class="mute">Carlos Ruiz Zafón · Planeta, 2001 · ISBN 978-84-08-04364-5 · Novela</p>
+<div class="alert" style="margin:12px 0">No hay ejemplares disponibles. Hay <b>4 personas</b> en la cola de reservas.</div>
+<div class="row"><span class="btn t">Reservar este título</span><span class="mute">Te avisaremos cuando te toque.</span></div>
+<h2>Ejemplares</h2><table class="tbl-m"><tr><th>Código</th><th>Estado</th><th>Vuelve</th></tr>
+<tr><td>BM-00412</td><td><span class="tag w">Prestado</span></td><td>02/12/2026</td></tr><tr><td>BM-00413</td><td><span class="tag w">Prestado</span></td><td>05/12/2026</td></tr><tr><td>BM-01877</td><td><span class="tag y">Apartado para reserva</span></td><td>—</td></tr></table></div></div></main>`;
+P.cuenta=()=>head('socio','Mi cuenta','Lucía Gómez · socia 000123')+`<main><h1>Mi cuenta</h1>
+<div class="ok" style="margin-bottom:12px"><b>Tu reserva está lista:</b> «Cosmos» te espera en el mostrador hasta el 26/11/2026.</div>
+<div class="tabs"><span class="on">Préstamos (2)</span><span>Reservas (1)</span><span>Avisos</span><span>Mis datos</span></div>
+<table class="tbl-m"><tr><th>Título</th><th>Prestado</th><th>Vence</th><th>Estado</th><th></th></tr>
+<tr><td><b>Cien años de soledad</b></td><td>12/11/2026</td><td>26/11/2026</td><td><span class="tag y">Vence en 3 días</span></td><td><span class="btn o s">Renovar</span></td></tr>
+<tr><td><b>Momo</b></td><td>18/11/2026</td><td>02/12/2026</td><td><span class="tag">En plazo</span></td><td><span class="tag y">No renovable</span></td></tr></table>
+<p class="mute" style="margin-top:8px">«Momo» no se puede renovar porque otra persona lo ha reservado.</p>
+<h2>Avisos por correo</h2><div class="card row"><span class="sp">Recibir los avisos también en lucia.gomez@correo.es</span><span class="tag">Activado</span></div></main>`;
+P.mostrador=()=>head('bibl','Mostrador','Marta (bibliotecaria)')+`<main><h1>Mostrador</h1><div class="grid ${M?'':'g2'}">
+<div class="card"><h2 style="margin-top:0">Préstamo</h2><div class="step"><b>1</b>Socio</div><div class="in focus" style="margin:6px 0 10px">000123 — Lucía Gómez</div>
+<div class="ok" style="margin-bottom:8px">Activa · 1 de 3 préstamos · sin sanciones</div>
+<div class="step"><b>2</b>Código del ejemplar</div><div class="in" style="margin:6px 0 10px">BM-01877</div>
+<div class="alert" style="margin-bottom:10px">Este ejemplar está apartado para la reserva de <b>Lucía Gómez</b>: se cerrará la reserva al prestarlo.</div>
+<span class="btn">Registrar préstamo</span> <span class="mute">Vence el 04/12/2026</span></div>
+<div class="card"><h2 style="margin-top:0">Devolución</h2><div class="step"><b>1</b>Código del ejemplar</div><div class="in" style="margin:6px 0 10px">BM-00412</div>
+<div class="alert" style="margin-bottom:10px">Devuelto con <b>3 días de retraso</b>. La socia no podrá pedir préstamos hasta el 26/11/2026.</div>
+<div class="ok">Hay reservas en cola: el ejemplar queda apartado para <b>Joan Ferrer</b> (1º en la cola) y se le avisa.</div>
+<div style="margin-top:10px"><span class="btn">Registrar devolución</span></div></div></div>
+<h2>Últimos movimientos</h2><table class="tbl-m"><tr><th>Hora</th><th>Tipo</th><th>Ejemplar</th><th>Socio</th></tr><tr><td>10:42</td><td>Devolución</td><td>BM-00977 · Momo</td><td>000088 · Pau Sanz</td></tr><tr><td>10:31</td><td>Préstamo</td><td>BM-00211 · Cosmos</td><td>000154 · Ana Ruiz</td></tr></table></main>`;
+P.socios=()=>head('bibl','Socios','Marta (bibliotecaria)')+`<main><div class="row"><h1 class="sp" style="border:0">Socios</h1><span class="btn">+ Alta de socio</span></div>
+<div class="${M?'':'row'}" style="gap:10px;margin-bottom:10px"><div style="flex:2"><label>Buscar por nombre o número</label><div class="in">gómez</div></div><div style="flex:1"><label>Estado</label><div class="in">Todos ▾</div></div></div>
+<table class="tbl-m"><tr><th>Nº</th><th>Nombre</th><th class="hide-m">Correo</th><th>Préstamos</th><th>Estado</th><th></th></tr>
+<tr><td>000123</td><td>Lucía Gómez Martí</td><td class="hide-m">lucia.gomez@correo.es</td><td>2</td><td><span class="tag">Activo</span></td><td><span class="btn o s">Ver ficha</span></td></tr>
+<tr><td>000301</td><td>Andrés Gómez Pla</td><td class="hide-m">agomez@correo.es</td><td>0</td><td><span class="tag w">Sancionado hasta 29/11</span></td><td><span class="btn o s">Ver ficha</span></td></tr>
+<tr><td>000417</td><td>Rosa Gómez Vidal</td><td class="hide-m">—</td><td>0</td><td><span class="tag y">De baja</span></td><td><span class="btn o s">Ver ficha</span></td></tr></table></main>`;
+P.retrasos=()=>head('bibl','Retrasos','Marta (bibliotecaria)')+`<main><h1>Vencimientos y retrasos</h1>
+<div class="grid g3" style="margin-bottom:12px"><div class="card kpi"><b>7</b>Vencidos</div><div class="card kpi"><b>12</b>Vencen en 3 días</div><div class="card kpi"><b>3</b>Socios sancionados</div></div>
+<div class="tabs"><span class="on">Vencidos</span><span>Próximos a vencer</span></div>
+<table class="tbl-m"><tr><th>Ejemplar</th><th>Socio</th><th>Venció</th><th>Retraso</th><th>Aviso</th></tr>
+<tr><td>BM-00412 · La sombra del viento</td><td>000088 · Pau Sanz</td><td>14/11/2026</td><td><span class="tag w">6 días</span></td><td>Enviado 15/11</td></tr>
+<tr><td>BM-02210 · Platero y yo</td><td>000154 · Ana Ruiz</td><td>17/11/2026</td><td><span class="tag w">3 días</span></td><td>Enviado 18/11</td></tr></table></main>`;
+P.estadisticas=()=>head('admin','Estadísticas','Carmen (administradora)')+`<main><h1>Estadísticas</h1><div class="${M?'':'row'}" style="gap:10px;margin-bottom:12px"><div><label>Desde</label><div class="in">01/09/2026</div></div><div><label>Hasta</label><div class="in">20/11/2026</div></div></div>
+<div class="grid g4" style="margin-bottom:12px"><div class="card kpi"><b>1.184</b>Préstamos</div><div class="card kpi"><b>4,1 %</b>Con retraso</div><div class="card kpi"><b>23</b>Reservas en cola</div><div class="card kpi"><b>412</b>Socios con préstamo</div></div>
+<div class="grid ${M?'':'g2'}"><div class="card"><h2 style="margin-top:0">Préstamos por mes</h2><div class="bars" role="img" aria-label="Préstamos por mes: septiembre 402, octubre 455, noviembre 327"><div style="height:80%"></div><div style="height:91%"></div><div style="height:65%"></div></div><div class="row mute" style="justify-content:space-around"><span>Sep 402</span><span>Oct 455</span><span>Nov 327</span></div></div>
+<div class="card"><h2 style="margin-top:0">Títulos más prestados</h2><table><tr><th>Título</th><th>Préstamos</th></tr><tr><td>La sombra del viento</td><td>31</td></tr><tr><td>Los pilares de la Tierra</td><td>24</td></tr><tr><td>Momo</td><td>19</td></tr></table></div></div></main>`;
+P.importar=()=>head('admin','Importar','Carmen (administradora)')+`<main><h1>Importar catálogo (CSV)</h1>
+<p class="mute">Columnas: isbn; titulo; autor; editorial; anio; materia; ejemplares. Separador «;», UTF-8.</p>
+<div class="drop" style="margin:12px 0"><b>catalogo_fondo_2026.csv</b><div class="mute">1.240 filas · 86 KB</div><div style="margin-top:10px"><span class="btn o s">Cambiar fichero</span> <span class="btn s">Validar e importar</span></div></div>
+<div class="ok" style="margin-bottom:10px"><b>Importación terminada:</b> 1.226 filas correctas · 14 con errores (no se han importado).</div>
+<table class="tbl-m"><tr><th>Fila</th><th>Campo</th><th>Error</th></tr><tr><td>37</td><td>isbn</td><td>ISBN no válido (dígito de control)</td></tr><tr><td>112</td><td>ejemplares</td><td>Debe ser un número entero mayor que 0</td></tr><tr><td>415</td><td>titulo</td><td>Falta el título</td></tr></table>
+<div style="margin-top:10px"><span class="btn o s">Descargar informe de errores</span></div></main>`;
+P.config=()=>head('admin','Configuración','Carmen (administradora)')+`<main><h1>Configuración</h1><div class="grid ${M?'':'g2'}">
+<div class="card"><h2 style="margin-top:0">Reglas de préstamo</h2>
+<label>Días de préstamo</label><div class="in">14</div><label>Renovaciones máximas</label><div class="in">1</div><label>Préstamos simultáneos por socio</label><div class="in">3</div><label>Días para recoger una reserva</label><div class="in">3</div><label>Días de bloqueo por cada día de retraso</label><div class="in">1</div>
+<div style="margin-top:12px"><span class="btn">Guardar cambios</span></div></div>
+<div class="card"><h2 style="margin-top:0">Personal</h2><table class="tbl-m"><tr><th>Nombre</th><th>Rol</th><th></th></tr><tr><td>Carmen Llopis</td><td>Administradora</td><td></td></tr><tr><td>Marta Soler</td><td>Bibliotecaria</td><td><span class="btn o s">Editar</span></td></tr></table>
+<div style="margin-top:10px"><span class="btn o">+ Añadir cuenta de personal</span></div></div></div></main>`;
+document.body.insertAdjacentHTML('beforeend',(P[S]||P.login)());
+</script></body></html>
